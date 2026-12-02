@@ -1,4 +1,6 @@
 
+/* CLOUDTASK - WHITE THEME */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,8 +9,8 @@
 
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background: #0b1020;
-    color: #e8ecf7;
+    background: #f8fafc;
+    color: #1e293b;
 }
 
 .app-layout {
@@ -20,8 +22,9 @@ body {
 
 .sidebar {
     width: 245px;
-    background: #11182b;
-    border-right: 1px solid #252e45;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
     padding: 30px 20px;
     display: flex;
     flex-direction: column;
@@ -37,7 +40,7 @@ body {
 }
 
 .brand-icon {
-    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
     width: 38px;
     height: 38px;
     display: grid;
@@ -47,7 +50,7 @@ body {
 }
 
 .menu-label {
-    color: #75809a;
+    color: #94a3b8;
     font-size: 11px;
     letter-spacing: 2px;
     margin-bottom: 18px;
@@ -55,16 +58,17 @@ body {
 
 .nav-item {
     text-decoration: none;
-    color: #aab4ca;
+    color: #475569;
     padding: 14px;
     border-radius: 9px;
     margin-bottom: 8px;
     font-size: 14px;
 }
 
+.nav-item:hover,
 .nav-item.active {
-    background: #28234c;
-    color: #b7a4ff;
+    background: #dbeafe;
+    color: #2563eb;
 }
 
 .sidebar-bottom {
@@ -75,7 +79,7 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    border-top: 1px solid #293149;
+    border-top: 1px solid #e2e8f0;
     padding-top: 22px;
 }
 
@@ -83,7 +87,8 @@ body {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: #5145a5;
+    background: #dbeafe;
+    color: #2563eb;
     display: grid;
     place-items: center;
 }
@@ -98,7 +103,7 @@ body {
 }
 
 .profile small {
-    color: #8993a9;
+    color: #64748b;
     margin-top: 5px;
 }
 
@@ -121,7 +126,7 @@ body {
 }
 
 .eyebrow {
-    color: #9380ef;
+    color: #2563eb;
     font-size: 11px;
     letter-spacing: 2px;
     margin-bottom: 13px;
@@ -134,15 +139,15 @@ h1 {
 
 .subtitle,
 .panel-heading p {
-    color: #929db4;
+    color: #64748b;
     margin-top: 8px;
     font-size: 13px;
 }
 
 .top-status {
-    color: #a8e9c3;
-    background: #142c29;
-    border: 1px solid #285247;
+    color: #15803d;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
     padding: 10px 15px;
     border-radius: 30px;
     font-size: 12px;
@@ -152,7 +157,7 @@ h1 {
     display: inline-block;
     width: 8px;
     height: 8px;
-    background: #42d392;
+    background: #22c55e;
     border-radius: 50%;
     margin-right: 7px;
 }
@@ -168,9 +173,10 @@ h1 {
 
 .stat-card,
 .panel {
-    background: #151e33;
-    border: 1px solid #29344d;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 .stat-card {
@@ -178,21 +184,21 @@ h1 {
 }
 
 .stat-card span {
-    color: #a1adc3;
+    color: #64748b;
     font-size: 13px;
 }
 
 .stat-card h2 {
     font-size: 34px;
     margin: 15px 0 8px;
-    color: #c5b8ff;
+    color: #2563eb;
 }
 
 .stat-card small {
-    color: #7f8ba4;
+    color: #94a3b8;
 }
 
-/* CONTENT PANELS */
+/* PANELS */
 
 .content-grid {
     display: grid;
@@ -202,6 +208,7 @@ h1 {
 
 .panel {
     padding: 25px;
+    min-width: 0;
 }
 
 .panel-heading {
@@ -209,6 +216,7 @@ h1 {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 25px;
+    gap: 10px;
 }
 
 .panel-heading h2 {
@@ -217,13 +225,13 @@ h1 {
 
 .live-badge {
     font-size: 10px;
-    color: #6ee7b7;
-    background: #15352e;
+    color: #15803d;
+    background: #dcfce7;
     padding: 7px 10px;
     border-radius: 20px;
 }
 
-/* TASK LIST */
+/* TASKS */
 
 .task-list {
     display: flex;
@@ -232,8 +240,8 @@ h1 {
 }
 
 .task-card {
-    background: #1c2740;
-    border: 1px solid #303d58;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
     border-radius: 11px;
     padding: 17px;
     display: flex;
@@ -245,11 +253,18 @@ h1 {
 .task-card h3 {
     font-size: 14px;
     margin-bottom: 7px;
+    overflow-wrap: anywhere;
 }
 
 .task-card p {
     font-size: 12px;
-    color: #9aa7bf;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.task-card.is-completed h3 {
+    text-decoration: line-through;
+    color: #94a3b8;
 }
 
 .task-actions {
@@ -267,27 +282,31 @@ h1 {
 }
 
 .complete-btn {
-    background: #174638;
-    color: #7ce5b8;
+    background: #dcfce7;
+    color: #15803d;
 }
 
 .edit-btn {
-    background: #30375a;
-    color: #c4b5fd;
+    background: #dbeafe;
+    color: #1d4ed8;
 }
 
 .delete-btn {
-    background: #482b3b;
-    color: #ff9db3;
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.task-actions button:hover {
+    filter: brightness(0.96);
 }
 
 .completed {
-    color: #6ee7b7;
+    color: #16a34a;
     font-size: 11px;
 }
 
 .empty-state {
-    color: #8d9ab1;
+    color: #94a3b8;
     text-align: center;
     padding: 35px 10px;
 }
@@ -296,7 +315,7 @@ h1 {
 
 label {
     display: block;
-    color: #b7c1d5;
+    color: #334155;
     font-size: 12px;
     margin: 18px 0 8px;
 }
@@ -304,9 +323,9 @@ label {
 input,
 textarea {
     width: 100%;
-    background: #0f172a;
-    color: white;
-    border: 1px solid #34415c;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
     border-radius: 9px;
     padding: 13px;
     font-size: 13px;
@@ -316,7 +335,8 @@ textarea {
 
 input:focus,
 textarea:focus {
-    border-color: #8b5cf6;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 textarea {
@@ -327,7 +347,7 @@ textarea {
     width: 100%;
     margin-top: 20px;
     padding: 14px;
-    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
     color: white;
     border: 0;
     border-radius: 9px;
@@ -339,20 +359,29 @@ textarea {
     opacity: 0.9;
 }
 
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 .message {
-    color: #6ee7b7;
+    color: #15803d;
     font-size: 12px;
     margin-top: 12px;
 }
 
+.message.error {
+    color: #dc2626;
+}
+
 footer {
     text-align: center;
-    color: #6f7c96;
+    color: #94a3b8;
     font-size: 11px;
     margin-top: 40px;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* RESPONSIVE */
 
 @media (max-width: 900px) {
     .sidebar {

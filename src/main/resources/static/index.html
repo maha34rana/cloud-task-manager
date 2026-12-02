@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CloudTask | Workspace</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -40,6 +41,7 @@
                 <h1>Good day, User 👋</h1>
                 <p class="subtitle">Manage your work and stay productive.</p>
             </div>
+
             <div class="top-status">
                 <span class="status-dot"></span>
                 System Online
@@ -106,12 +108,12 @@
                             rows="5"
                     ></textarea>
 
-                    <button type="submit" class="primary-btn">
+                    <button type="submit" class="primary-btn" id="submitBtn">
                         + Create Task
                     </button>
                 </form>
 
-                <div id="message" class="message"></div>
+                <div id="message" class="message" role="status"></div>
             </div>
 
         </section>
@@ -123,6 +125,5 @@
     </main>
 </div>
 
-<script src="script.js"></script>
 </body>
 </html>

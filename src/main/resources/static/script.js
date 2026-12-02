@@ -1,121 +1,255 @@
 
-const API = "/api/tasks";
+/* CLOUDTASK - TASK MANAGEMENT */
 
-// Fetch and display tasks
+const API_URL = "/api/tasks";
+
+const taskForm = document.getElementById("taskForm");
+const taskList = document.getElementById("taskList");
+const titleInput = document.getElementById("title");
+const descriptionInput = document.getElementById("description");
+const message = document.getElementById("message");
+const submitBtn = document.getElementById("submitBtn");
+
+let editingTaskId = null;
+let tasks = [];
+
+// Show messages
+function showMessage(text, isError = false) {
+    message.textContent = text;
+    message.className = isError ? "message error" : "message";
+}
+
+// API request helper
+async function apiRequest(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...options.headers
+        }
+    });
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || `Request failed: ${response.status}`);
+    }
+
+    if (response.status === 204) {
+        return null;
+    }
+
+    const contentType = response.headers.get("content-type") || "";
+
+    if (contentType.includes("application/json")) {
+        return response.json();
+    }
+
+    return null;
+}
+
+// Load all tasks
 async function loadTasks() {
-    const response = await fetch(API);
-    const tasks = await response.json();
+    taskList.innerHTML = '<p class="empty-state">Loading tasks...</p>';
 
-    const taskList = document.getElementById("taskList");
+    try {
+        const data = await apiRequest(API_URL);
 
+        // Supports either a direct array or Spring Page response
+        tasks = Array.isArray(data) ? data : (data?.content || []);
+
+        renderTasks();
+        updateStatistics();
+
+    } catch (error) {
+        taskList.innerHTML =
+            '<p class="empty-state">Unable to load tasks. Please check the server.</p>';
+
+        showMessage(error.message, true);
+        console.error("Loading tasks failed:", error);
+    }
+}
+
+// Display tasks
+function renderTasks() {
     taskList.innerHTML = "";
 
-    let completed = 0;
+    if (tasks.length === 0) {
+        taskList.innerHTML =
+            '<p class="empty-state">No tasks yet. Create your first task!</p>';
+        return;
+    }
 
     tasks.forEach(task => {
-
-        if (task.completed) completed++;
-
         const card = document.createElement("div");
-        card.className = "task-card";
+
+        card.className = `task-card ${task.completed ? "is-completed" : ""}`;
 
         const details = document.createElement("div");
+        details.className = "task-details";
 
         const heading = document.createElement("h3");
-        heading.textContent = task.title;
+        heading.textContent = task.title || "Untitled task";
 
         const description = document.createElement("p");
-        description.textContent = task.description || "";
+        description.textContent = task.description || "No description";
 
-        const status = document.createElement("p");
-        status.textContent = task.completed ? "Completed" : "Pending";
-        status.className = task.completed ? "completed" : "";
-
-        details.append(heading, description, status);
+        details.append(heading, description);
 
         const actions = document.createElement("div");
+        actions.className = "task-actions";
 
-        const toggleButton = document.createElement("button");
-        toggleButton.textContent = task.completed ? "Undo" : "Complete";
-        toggleButton.onclick = () => updateTask(task);
+        const completeButton = document.createElement("button");
+        completeButton.className = "complete-btn";
+        completeButton.textContent = task.completed ? "Undo" : "Complete";
+        completeButton.addEventListener("click", () => toggleTask(task));
+
+        const editButton = document.createElement("button");
+        editButton.className = "edit-btn";
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", () => editTask(task));
 
         const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
-        deleteButton.onclick = () => deleteTask(task.id);
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => deleteTask(task));
 
-        actions.append(toggleButton, deleteButton);
+        actions.append(completeButton, editButton, deleteButton);
         card.append(details, actions);
 
         taskList.appendChild(card);
     });
-
-    document.getElementById("totalTasks").textContent = tasks.length;
-    document.getElementById("completedTasks").textContent = completed;
-    document.getElementById("pendingTasks").textContent = tasks.length - completed;
 }
 
-// Add task
-async function addTask() {
+// Update dashboard counts
+function updateStatistics() {
+    const completed = tasks.filter(task => task.completed).length;
+    const pending = tasks.length - completed;
 
-    const title = document.getElementById("title").value.trim();
-    const description = document.getElementById("description").value.trim();
+    document.getElementById("totalCount").textContent = tasks.length;
+    document.getElementById("completedCount").textContent = completed;
+    document.getElementById("pendingCount").textContent = pending;
+}
+
+// Create or update task
+taskForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const title = titleInput.value.trim();
+    const description = descriptionInput.value.trim();
 
     if (!title) {
-        alert("Please enter a task title");
+        showMessage("Please enter a task title.", true);
         return;
     }
 
-    const response = await fetch(API, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            title: title,
-            description: description,
-            completed: false
-        })
-    });
+    const taskData = {
+        title: title,
+        description: description
+    };
 
-    if (!response.ok) {
-        alert("Unable to create task");
-        return;
+    submitBtn.disabled = true;
+
+    try {
+        if (editingTaskId !== null) {
+            const existingTask = tasks.find(
+                task => String(task.id) === String(editingTaskId)
+            );
+
+            await apiRequest(`${API_URL}/${editingTaskId}`, {
+                method: "PUT",
+                body: JSON.stringify({
+                    ...taskData,
+                    completed: existingTask?.completed ?? false
+                })
+            });
+
+            showMessage("Task updated successfully!");
+        } else {
+            await apiRequest(API_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                    ...taskData,
+                    completed: false
+                })
+            });
+
+            showMessage("Task created successfully!");
+        }
+
+        resetForm();
+        await loadTasks();
+
+    } catch (error) {
+        showMessage("Could not save task: " + error.message, true);
+        console.error("Saving task failed:", error);
+    } finally {
+        submitBtn.disabled = false;
     }
+});
 
-    document.getElementById("title").value = "";
-    document.getElementById("description").value = "";
+// Edit task
+function editTask(task) {
+    editingTaskId = task.id;
 
-    loadTasks();
+    titleInput.value = task.title || "";
+    descriptionInput.value = task.description || "";
+
+    submitBtn.textContent = "Update Task";
+    showMessage("Editing selected task.");
+
+    titleInput.focus();
 }
 
-// Update task
-async function updateTask(task) {
+// Complete or undo task
+async function toggleTask(task) {
+    try {
+        await apiRequest(`${API_URL}/${task.id}`, {
+            method: "PUT",
+            body: JSON.stringify({
+                title: task.title,
+                description: task.description,
+                completed: !task.completed
+            })
+        });
 
-    await fetch(`${API}/${task.id}`, {
-        method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            title: task.title,
-            description: task.description,
-            completed: !task.completed
-        })
-    });
+        showMessage(
+            task.completed ? "Task marked as pending." : "Task completed!"
+        );
 
-    loadTasks();
+        await loadTasks();
+
+    } catch (error) {
+        showMessage("Could not update task: " + error.message, true);
+        console.error("Updating task failed:", error);
+    }
 }
 
 // Delete task
-async function deleteTask(id) {
+async function deleteTask(task) {
+    if (!confirm(`Delete "${task.title}"?`)) {
+        return;
+    }
 
-    await fetch(`${API}/${id}`, {
-        method: "DELETE"
-    });
+    try {
+        await apiRequest(`${API_URL}/${task.id}`, {
+            method: "DELETE"
+        });
 
-    loadTasks();
+        showMessage("Task deleted successfully!");
+        await loadTasks();
+
+    } catch (error) {
+        showMessage("Could not delete task: " + error.message, true);
+        console.error("Deleting task failed:", error);
+    }
+}
+
+// Reset form
+function resetForm() {
+    taskForm.reset();
+    editingTaskId = null;
+    submitBtn.textContent = "+ Create Task";
 }
 
 // Load tasks when page opens
-loadTasks();
+document.addEventListener("DOMContentLoaded", loadTasks);
