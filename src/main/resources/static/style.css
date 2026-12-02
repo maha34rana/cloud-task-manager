@@ -394,53 +394,160 @@ footer {
 }*/
 
 
-/* VERSION 2 - WHITE THEME */
+/* VERSION 2 - COMPLETE WHITE THEME */
 
 /* Main background */
 body {
-    background-color: #ffffff !important;
-    color: #222222 !important;
+    background: #f8fafc !important;
+    color: #1e293b !important;
 }
 
-/* Header */
-header {
-    background-color: #ffffff !important;
-    color: #222222 !important;
-    border-bottom: 1px solid #e5e7eb;
+/* Sidebar */
+.sidebar {
+    background: #ffffff !important;
+    border-right: 1px solid #e2e8f0 !important;
 }
 
-/* Main heading */
-h1 {
-    color: #111827 !important;
+/* Brand */
+.brand {
+    color: #1e293b !important;
 }
 
-/* Buttons */
-button {
-    background-color: #ffffff !important;
-    color: #222222 !important;
-    border: 1px solid #d1d5db !important;
+/* Sidebar menu */
+.menu-label {
+    color: #64748b !important;
 }
 
-/* Button hover */
-button:hover {
-    background-color: #f3f4f6 !important;
+.nav-item {
+    color: #475569 !important;
 }
 
-/* Input fields */
-input, textarea {
-    background-color: #ffffff !important;
-    color: #222222 !important;
-    border: 1px solid #d1d5db !important;
+.nav-item.active {
+    background: #dbeafe !important;
+    color: #2563eb !important;
+}
+
+/* Profile */
+.profile {
+    border-top: 1px solid #e2e8f0 !important;
+}
+
+.profile strong {
+    color: #1e293b !important;
+}
+
+.profile small {
+    color: #64748b !important;
+}
+
+/* Main content */
+.main-content {
+    color: #1e293b !important;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #1e293b !important;
+}
+
+.eyebrow {
+    color: #2563eb !important;
+}
+
+.subtitle,
+.panel-heading p {
+    color: #64748b !important;
+}
+
+/* Status */
+.top-status {
+    background: #dcfce7 !important;
+    color: #15803d !important;
+    border-color: #bbf7d0 !important;
+}
+
+/* Dashboard cards and panels */
+.stat-card,
+.panel {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* Card text */
+.stat-card span,
+.stat-card small {
+    color: #64748b !important;
+}
+
+.stat-card h2 {
+    color: #2563eb !important;
 }
 
 /* Task cards */
-.task, .task-item, .task-card, li {
-    background-color: #ffffff !important;
-    color: #222222 !important;
-    border: 1px solid #e5e7eb !important;
+.task-card {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
 }
 
-/* Links */
-a {
-    color: #2563eb !important;
+.task-card h3 {
+    color: #1e293b !important;
+}
+
+.task-card p {
+    color: #64748b !important;
+}
+
+/* Task buttons */
+.complete-btn {
+    background: #dcfce7 !important;
+    color: #15803d !important;
+}
+
+.edit-btn {
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+}
+
+.delete-btn {
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+}
+
+/* Form labels */
+label {
+    color: #334155 !important;
+}
+
+/* Input fields */
+input,
+textarea {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* Main button */
+.primary-btn {
+    background: linear-gradient(135deg, #2563eb, #4f46e5) !important;
+    color: #ffffff !important;
+}
+
+/* Live badge */
+.live-badge {
+    background: #dcfce7 !important;
+    color: #15803d !important;
+}
+
+/* Messages and footer */
+.message {
+    color: #15803d !important;
+}
+
+footer {
+    color: #64748b !important;
 }
