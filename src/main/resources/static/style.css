@@ -394,49 +394,50 @@ footer {
 }*/
 
 
-/* VERSION 1 - BLUE THEME */
+/* VERSION 2 - WHITE THEME */
 
 /* Main background */
 body {
-    background-color: #eff6ff !important;
-    color: #1e293b !important;
+    background-color: #ffffff !important;
+    color: #222222 !important;
 }
 
 /* Header */
 header {
-    background-color: #dbeafe !important;
-    color: #1e3a8a !important;
+    background-color: #ffffff !important;
+    color: #222222 !important;
+    border-bottom: 1px solid #e5e7eb;
 }
 
 /* Main heading */
 h1 {
-    color: #1d4ed8 !important;
+    color: #111827 !important;
 }
 
 /* Buttons */
 button {
-    background-color: #2563eb !important;
-    color: white !important;
-    border-color: #2563eb !important;
+    background-color: #ffffff !important;
+    color: #222222 !important;
+    border: 1px solid #d1d5db !important;
 }
 
 /* Button hover */
 button:hover {
-    background-color: #1e40af !important;
+    background-color: #f3f4f6 !important;
 }
 
 /* Input fields */
 input, textarea {
-    border-color: #93c5fd !important;
-}
-
-input:focus, textarea:focus {
-    outline-color: #2563eb !important;
+    background-color: #ffffff !important;
+    color: #222222 !important;
+    border: 1px solid #d1d5db !important;
 }
 
 /* Task cards */
 .task, .task-item, .task-card, li {
-    border-color: #bfdbfe !important;
+    background-color: #ffffff !important;
+    color: #222222 !important;
+    border: 1px solid #e5e7eb !important;
 }
 
 /* Links */
